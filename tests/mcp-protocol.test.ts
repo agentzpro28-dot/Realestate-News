@@ -80,6 +80,10 @@ describe("MCP endpoint (stateless Streamable HTTP)", () => {
     expect(result.tools).toHaveLength(1);
     expect(result.tools[0].name).toBe(TOOL_NAME);
     expect(result.tools[0].inputSchema.required).toEqual(["region", "title", "summary", "image", "link"]);
+    // Editorial contract with the agent: AI in real estate first, AI stories sent last (newest = top).
+    expect(result.tools[0].description).toMatch(/AI in real estate first/);
+    expect(result.tools[0].description).toMatch(/Send AI stories last/);
+    expect(result.tools[0].inputSchema.properties.category.description).toMatch(/"AI"/);
   });
 
   it("tools/call saves a story and returns a receipt in text + structuredContent", async () => {

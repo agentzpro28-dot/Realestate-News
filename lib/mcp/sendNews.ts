@@ -43,6 +43,9 @@ export const sendNewsToolDefinition = {
   title: "Send real estate news story",
   description: [
     "Publish ONE real estate news story to the website tab for its region: Tamil Nadu, India or World.",
+    "Editorial focus: AI in real estate first (how AI is used in and is transforming real estate);",
+    "then PropTech and digital real estate; then top general real estate news to fill up.",
+    "Send AI stories last in each region: the newest story shows at the top of the tab.",
     "Call once per story (send 5 to 10 stories per region per day; the server accepts at most 10).",
     "A story counts as published ONLY when the reply has saved: true.",
     "Reply codes: saved / already_saved = done; duplicate = skip and pick a different story;",
@@ -76,7 +79,7 @@ export const sendNewsToolDefinition = {
       category: {
         type: "string",
         description:
-          'Optional short tag shown on the card, e.g. "Policy", "Market", "Infrastructure", "Housing", "Commercial". Defaults to "Trending".',
+          'Short tag shown on the card. Use "AI" for AI-in-real-estate stories (or "Data Centres" for AI data centre stories); otherwise one of "PropTech", "Construction Tech", "Smart City", "Digital Registration", "Market", "Policy", "Infrastructure", "Housing", "Commercial", "Finance". Defaults to "Trending".',
       },
     },
     required: ["region", "title", "summary", "image", "link"],

@@ -12,15 +12,18 @@ import type { NewsItem } from "@/lib/news/types";
 const LONG =
   "The Tamil Nadu government has approved the second phase of the Chennai Metro corridor along the Old Mahabalipuram Road, a move expected to lift land values across Sholinganallur, Navalur and Kelambakkam. Developers say enquiries for mid-segment apartments near the proposed stations have risen sharply since the announcement, and several projects have revised launch prices upward. Analysts caution that buyers should verify RERA approvals and completion timelines before committing to under-construction units.";
 
+const AI_LONG =
+  "Several Chennai developers have started using AI valuation models to set launch prices along the Old Mahabalipuram Road. The tools combine past registrations, rental yields, metro progress and buyer search data to suggest a price band for each tower and floor. Developers say pricing that used to take weeks now takes days, and early launches have sold faster. Analysts note that buyers still need to check RERA approvals, and that AI estimates are only as good as the data behind them.";
+
 const PREVIEW_ITEMS: NewsItem[] = [
   {
     id: "00000000-0000-4000-8000-000000000003",
     region: "tamilnadu",
-    category: null,
-    title: "Chennai Metro Phase 2 approval lifts OMR property demand",
-    summary: LONG,
+    category: "AI",
+    title: "Chennai builders roll out AI valuation tools to price new OMR launches",
+    summary: AI_LONG,
     image_url: "/dev-preview/1.svg",
-    link: "https://example.com/chennai-metro-phase-2",
+    link: "https://example.com/chennai-ai-valuation",
     news_date: "2026-12-04",
     created_at: "2026-12-04T03:10:00.000Z",
   },

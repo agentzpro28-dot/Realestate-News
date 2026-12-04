@@ -27,6 +27,7 @@ Do not skip a step. If a step can't run (for example, missing credentials), say 
 A scheduled ChatGPT agent calls the MCP tool `send_realestate_news` at `/api/mcp`.
 The tool saves the story to Supabase (table `public.news`, bucket `news-images`).
 The site shows three tabs, `/tamilnadu`, `/india` and `/world`, with the newest story first.
+Editorial focus: **AI in real estate first**, then PropTech, then top general real estate news (see `docs/CHATGPT_AGENT.md`).
 
 ## Hard rules for this codebase
 

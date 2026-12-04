@@ -1,6 +1,27 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# ---------------------------------------------------------------------------
+# Secrets: NEVER commit. Real keys live only in .env.local and in Vercel.
+# ---------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+supabase/.env
+supabase/.env.*
+
+# ---------------------------------------------------------------------------
+# Dependencies
+# ---------------------------------------------------------------------------
 /node_modules
 /.pnp
 .pnp.*
@@ -10,39 +31,68 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# ---------------------------------------------------------------------------
+# Build output and caches
+# ---------------------------------------------------------------------------
 /.next/
 /out/
-
-# production
 /build
+/dist
+.vercel
+.turbo
+.cache/
+.eslintcache
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# ---------------------------------------------------------------------------
+# Tests and reports
+# ---------------------------------------------------------------------------
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
-# debug
+# ---------------------------------------------------------------------------
+# Supabase CLI local state (keep supabase/migrations/ tracked)
+# ---------------------------------------------------------------------------
+supabase/.branches/
+supabase/.temp/
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# playwright mcp output
+# ---------------------------------------------------------------------------
+# AI tooling / local assistant state
+# ---------------------------------------------------------------------------
 .playwright-mcp/
-
-# local Claude plugin history
 .remember/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ---------------------------------------------------------------------------
+# Editors and OS files
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Scratch
+# ---------------------------------------------------------------------------
+tmp/
+temp/

@@ -42,11 +42,12 @@ export const sendNewsToolDefinition = {
   name: TOOL_NAME,
   title: "Send real estate news story",
   description: [
-    "Publish ONE real estate news story to the website tab for its region: Tamil Nadu, India or World.",
-    "Editorial focus: AI in real estate first (how AI is used in and is transforming real estate);",
-    "then PropTech and digital real estate; then top general real estate news to fill up.",
-    "Send AI stories last in each region: the newest story shows at the top of the tab.",
-    "Call once per story (send 5 to 10 stories per region per day; the server accepts at most 10).",
+    "Publish ONE AI-in-real-estate news story to the website tab for its region: Tamil Nadu, India or World.",
+    "Send ONLY AI-in-real-estate news: stories about how AI is used to buy, sell, rent, value, finance, design, build or manage property.",
+    "Never send data centre stories, office or GCC leasing by AI companies, general AI news, or real estate news without AI.",
+    "If there are few real AI-in-real-estate stories for a region, send fewer; never pad with other news.",
+    "Work one region at a time (Tamil Nadu, then India, then World). Send the strongest story last: the newest story shows at the top of the tab.",
+    "Call once per story (up to 10 stories per region per day; the server accepts at most 10).",
     "A story counts as published ONLY when the reply has saved: true.",
     "Reply codes: saved / already_saved = done; duplicate = skip and pick a different story;",
     "image_failed = make a new image and resend the same story; daily_limit_reached = stop for that region today;",
@@ -65,7 +66,7 @@ export const sendNewsToolDefinition = {
       },
       summary: {
         type: "string",
-        description: `Plain-text summary of the story, 3 to 6 sentences (max ${SUMMARY_MAX} characters).`,
+        description: `Plain-text summary, 3 to 6 sentences: how AI is used and what it changes for buyers, sellers, tenants, developers, brokers or lenders (max ${SUMMARY_MAX} characters).`,
       },
       image: {
         type: "string",
@@ -79,7 +80,7 @@ export const sendNewsToolDefinition = {
       category: {
         type: "string",
         description:
-          'Short tag shown on the card. Use "AI" for AI-in-real-estate stories (or "Data Centres" for AI data centre stories); otherwise one of "PropTech", "Construction Tech", "Smart City", "Digital Registration", "Market", "Policy", "Infrastructure", "Housing", "Commercial", "Finance". Defaults to "Trending".',
+          'Short tag shown on the card, exactly one of: "AI Valuation", "AI Search", "AI Chatbots", "AI Listings", "AI Construction", "AI Property Management", "AI Home Loans", "AI PropTech", "AI Policy".',
       },
     },
     required: ["region", "title", "summary", "image", "link"],

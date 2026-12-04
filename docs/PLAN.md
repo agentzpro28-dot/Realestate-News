@@ -1,6 +1,6 @@
 # Real Estate News: production plan
 
-**Goal.** Every morning a scheduled ChatGPT agent finds 5–10 real estate stories, **AI in real estate first**, each for
+**Goal.** Every morning a scheduled ChatGPT agent finds up to 10 **AI-in-real-estate** stories (no data centres, no non-AI news) each for
 **Tamil Nadu**, **India** and **World**. It sends them one by one to an MCP tool. The website
 shows them in three tabs, newest first, with today's stories at the top. Each story is a
 card that matches the reference design.

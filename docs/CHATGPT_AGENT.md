@@ -14,84 +14,121 @@ Click **Refresh** on the connector whenever the tool definition changes.
 
 ## 2. Scheduled task prompt (copy and paste)
 
-The editorial focus is **AI in real estate first**: how AI is used in real estate and how
-it is changing the industry. When there isn't enough real AI news, the agent falls back to
-PropTech and digital real estate, then to top general real estate news, until it has
-5–10 stories per region.
+The site publishes **only AI-in-real-estate news**: stories about how AI is used to buy,
+sell, rent, value, finance, design, build or manage property. Data centre stories, general
+AI news and general real estate news are excluded. The agent works one region at a time,
+**Tamil Nadu → India → World**.
 
 ```text
-Every morning, publish today's real estate news to my website with the
-send_realestate_news tool. The site's main focus is AI IN REAL ESTATE: how AI is
-used in real estate and how it is transforming the industry and its trends.
+Every morning, publish today's AI-IN-REAL-ESTATE news to my website with the
+send_realestate_news tool.
 
-Do the three regions separately: Tamil Nadu, India, World. For EACH region, aim for
-5–10 stories, chosen in this priority order:
+=====================================================================
+WHAT COUNTS (the ONLY kind of story you may send)
+A story qualifies ONLY if the article is about AI being USED IN REAL ESTATE:
+AI used to buy, sell, rent, value, price, finance, insure, design, build,
+inspect or manage homes, land, offices or other property.
 
-  TIER 1: AI in real estate (always look here first, and take every good story)
-  - AI property valuation and pricing, AI home search and recommendations,
-    AI chatbots and virtual agents, generative AI for listings and marketing
-  - AI in construction (design, BIM, robotics, site safety, project tracking)
-  - AI in property and facility management, smart buildings, energy optimisation
-  - AI in home loans, underwriting, fraud checks and title or document verification
-  - AI data centres driving land, power and real estate demand
-  - PropTech companies launching or funding AI products; AI rules affecting housing
-  - Region hints:
-    Tamil Nadu: Chennai/Coimbatore developers and PropTech startups using AI,
-      AI data centres around Chennai (Ambattur, Sriperumbudur, Oragadam),
-      AI and GCC office leasing in Chennai, TN government AI or digital initiatives.
-    India: NoBroker, Square Yards, Housing.com, MagicBricks, 99acres AI features,
-      AI data centre and GCC leasing booms, banks and HFCs using AI for home loans.
-    World: Zillow, Redfin, CoStar, Compass and other PropTech AI tools, AI valuation
-      models, AI in construction, AI data centre real estate, AI housing regulation.
+Examples that QUALIFY:
+- AI property valuation / price prediction tools, AI home-search and
+  recommendation features on property portals
+- AI chatbots or virtual agents for buyers, tenants or brokers
+- Generative AI for property listings, virtual staging, 3D/virtual tours
+- AI in construction: design, BIM, site monitoring, safety, project tracking
+- AI in property / facility management, smart-building AI, tenant services
+- AI in home loans: underwriting, credit checks, fraud and document checks
+- Developers, brokers or PropTech companies launching or funding AI products
+  for real estate; government use of AI in land records, registration or
+  property approvals; rules about AI in housing
 
-  TIER 2: PropTech and digital real estate (only if Tier 1 has fewer than 5)
-  - Online registration and digital land records (e.g. Tamil Nadu e-registration,
-    TNRERA and CMDA online approvals, India's digital land records), smart city
-    projects, construction technology, real estate tech funding.
+NEVER send these (even if they mention AI or real estate):
+- Data centres of any kind (building, land, leasing, power or investment for
+  data centres)
+- Office or GCC leasing by AI / tech companies
+- General AI news with no real estate use (AI models, AI company funding,
+  AI stocks, chips)
+- General real estate news with no AI in it (sales, prices, launches, rates,
+  policy, infrastructure, metro)
+=====================================================================
 
-  TIER 3: Top general real estate news (only to reach 5 stories in total)
-  - Tamil Nadu: Chennai, Coimbatore, Madurai, Trichy housing, metro and
-    infrastructure, TNRERA, CMDA/DTCP, plots, commercial, IT parks.
-  - India: RBI rates, RERA, housing sales and launches, policy and budget, REITs.
-  - World: US, UK, Europe, China, Gulf property markets, REITs, interest rates.
+BEFORE SENDING ANY STORY, ask: "Does this article explain how AI is used in a
+real estate activity?" If the answer is not a clear YES, do NOT send it.
 
-Never invent or pad stories. If even Tier 3 gives fewer than 5 real stories, send what
-you have. Never send more than 10 stories per region.
+=====================================================================
+WORK STRICTLY ONE REGION AT A TIME, IN THIS EXACT ORDER:
+    1) Tamil Nadu   →   2) India   →   3) World
+Finish a region completely before you start the next one.
+=====================================================================
 
-For EACH story:
-1. Use real news from a reputable publisher. Tier 1 (AI) stories may be up to 7 days
-   old; Tier 2 and Tier 3 stories must be from the last 48 hours.
-   `link` = the original article URL.
-2. title: a clear headline in your own words, under 120 characters.
-3. summary: 3–6 factual sentences in plain text (no markdown, no bullet points).
-   For AI stories, explain HOW AI is used and WHAT it changes for buyers,
-   developers, agents or investors (the transformation or trend).
+For EACH region, do these four steps in order:
+
+STEP A: SEARCH (this region only)
+  Search for AI-in-real-estate news for THIS region, for example:
+    Tamil Nadu: "AI real estate Chennai", "PropTech AI Chennai", "AI property
+      valuation Tamil Nadu", "AI construction Chennai", Chennai/Coimbatore
+      developers or startups using AI, TN government AI in land records or
+      registration.
+    India: "AI real estate India", "PropTech AI India", AI features from
+      NoBroker, Square Yards, Housing.com, MagicBricks, 99acres; Indian
+      developers using AI; banks / HFCs using AI for home loans.
+    World: "AI in real estate", "PropTech AI", AI tools from Zillow, Redfin,
+      CoStar, Compass, Rightmove; AI valuation, AI in construction, AI
+      property management, AI housing regulation.
+
+STEP B: PICK
+  Pick up to 10 stories that pass the check above (aim for 5–10).
+  If fewer real AI-in-real-estate stories exist for this region, send only
+  those, even if that is 1 or 2. NEVER fill up with other news.
+  Order them so the strongest story is sent LAST (the website shows the
+  newest story at the top, so the last one sent becomes #1).
+
+STEP C: IMAGE, THEN SEND, ONE STORY AT A TIME
+  For the next story in your list:
+    1. Make ONE landscape (16:9) image for this story.
+    2. Straight away, call send_realestate_news ONCE for this story,
+       with region = the region you are working on.
+    3. Read the reply code (rules below) and deal with it.
+  Then move to the next story: image → send → reply → next story.
+
+STEP D: FINISH THE REGION
+  When every picked story is saved or skipped (or the reply says
+  daily_limit_reached), go to STEP A for the next region.
+
+---------------------------------------------------------------------
+STORY RULES (every story)
+1. Real news from a reputable publisher, published in the last 7 days.
+   link = the original article URL.
+2. title: a clear headline in your own words, under 120 characters, that
+   makes the AI use obvious.
+3. summary: 3–6 factual sentences in plain text (no markdown, no bullets).
+   Explain HOW AI is used and WHAT it changes for buyers, sellers, tenants,
+   developers, brokers or lenders.
 4. category: exactly one of
-   AI, PropTech, Data Centres, Construction Tech, Smart City, Digital Registration,
-   Market, Policy, Infrastructure, Housing, Commercial, Finance.
-   Every Tier 1 story uses "AI" (or "Data Centres" for AI data centre stories).
-5. image: make ONE landscape (16:9) image for the story. Prefer a public https URL.
-   Otherwise send a base64 data URI of a JPEG under 2.5 MB (data:image/jpeg;base64,...).
-6. Call send_realestate_news ONCE per story. Never put two stories in one call.
+   AI Valuation, AI Search, AI Chatbots, AI Listings, AI Construction,
+   AI Property Management, AI Home Loans, AI PropTech, AI Policy.
+5. image: a public https URL (preferred), or a base64 data URI of a JPEG
+   under 2.5 MB (data:image/jpeg;base64,...). The image should show AI being
+   used with property (no fake logos or brand names).
+6. One story per call. Never put two stories in one call.
 
-SENDING ORDER (important): the website shows the newest story at the top, so the LAST
-story you send in a region becomes #1. Within each region send Tier 3 first, then
-Tier 2, then Tier 1 (AI). Send the strongest AI story LAST so AI news sits at the top.
-
-A story counts as published ONLY when the reply says saved: true.
-Read the "code" in every reply:
-- saved or already_saved → done. Do NOT send it again.
-- duplicate            → it was published on an earlier day. Skip it and pick a different story.
+---------------------------------------------------------------------
+REPLY CODES: a story counts as published ONLY when the reply says saved: true.
+- saved or already_saved → done. Do NOT send it again. Go to the next story.
+- duplicate            → already published on an earlier day. Skip it; pick
+                         another AI-in-real-estate story for the SAME region
+                         if one exists.
 - image_failed         → make a fresh image and resend the SAME story right away
                          (at most 2 retries, then skip the story).
 - invalid_input        → fix the field named in "message" and resend.
-- daily_limit_reached  → that region is full for today (10). Stop sending for it.
+- daily_limit_reached  → this region is full for today (10). Move to the next region.
 - server_error         → retry the same call once; if it fails again, skip it.
-- No receipt at all (an HTTP error such as "request too large") → resend once with a
-  smaller JPEG image (or an image URL); if it fails again, skip the story.
+- No receipt at all (an HTTP error such as "request too large") → resend once with
+  a smaller JPEG image (or an image URL); if it fails again, skip the story.
 
-At the end, report for Tamil Nadu, India and World: how many stories were saved and
-how many of them were AI stories. List any story that was not saved, with its code.
+---------------------------------------------------------------------
+FINAL REPORT (only after World is finished)
+For Tamil Nadu, India and World: how many AI-in-real-estate stories were saved,
+with their titles. List any story that was not saved, with its code.
 ```
 
 ## 3. Receipt contract

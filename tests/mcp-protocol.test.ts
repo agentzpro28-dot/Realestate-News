@@ -80,10 +80,13 @@ describe("MCP endpoint (stateless Streamable HTTP)", () => {
     expect(result.tools).toHaveLength(1);
     expect(result.tools[0].name).toBe(TOOL_NAME);
     expect(result.tools[0].inputSchema.required).toEqual(["region", "title", "summary", "image", "link"]);
-    // Editorial contract with the agent: AI in real estate first, AI stories sent last (newest = top).
-    expect(result.tools[0].description).toMatch(/AI in real estate first/);
-    expect(result.tools[0].description).toMatch(/Send AI stories last/);
-    expect(result.tools[0].inputSchema.properties.category.description).toMatch(/"AI"/);
+    // Editorial contract with the agent: ONLY AI-in-real-estate news, no data centres, no padding.
+    const text = `${result.tools[0].description} ${result.tools[0].inputSchema.properties.category.description}`;
+    expect(text).toMatch(/Send ONLY AI-in-real-estate news/);
+    expect(text).toMatch(/Never send data centre stories/);
+    expect(text).toMatch(/never pad with other news/);
+    expect(text).toMatch(/"AI Valuation"/);
+    expect(text).not.toMatch(/Data Centres|top general real estate news|then PropTech/);
   });
 
   it("tools/call saves a story and returns a receipt in text + structuredContent", async () => {

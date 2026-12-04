@@ -24,8 +24,9 @@ const server = createMcpServer({
   title: "Real Estate News",
   version: "1.0.0",
   instructions:
-    "Use send_realestate_news once per story to publish daily real estate news to the Tamil Nadu, India and World tabs. " +
-    "Focus on AI in real estate first, then PropTech, then top general real estate news. " +
+    "Use send_realestate_news once per story to publish daily AI-in-real-estate news to the Tamil Nadu, India and World tabs. " +
+    "Publish ONLY stories about how AI is used in real estate. Never data centres, general AI news or real estate news without AI. " +
+    "Work one region at a time: Tamil Nadu, then India, then World. " +
     "A story is published only when the reply has saved: true. Up to 10 stories per region per day.",
   tools: [sendNewsToolDefinition],
   async callTool(name, args) {

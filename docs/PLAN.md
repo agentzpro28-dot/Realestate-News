@@ -107,7 +107,7 @@ The receipt codes and the agent prompt are listed in [`CHATGPT_AGENT.md`](./CHAT
   category (default "TRENDING") and the date `YYYY-MM-DD`, a bold title, and a summary
   clamped to 4 lines with "See more ▼". The footer has "Read more ↗" (new tab) and a
   "Select" pill. Selecting cards opens a bar with **Copy links** (title + URL) and **Clear**.
-- **Vertical layout only**: one card per row in a single centered column (max 672px)
+- **Vertical layout only**: one card per row in a single centered column (max 896px)
   on every screen size, with no horizontal or multi-column grid. Dark theme.
 
 ## 5. Security model

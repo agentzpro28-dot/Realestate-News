@@ -13,11 +13,11 @@ export function DateGroupHeader({ date, count, headingId }: { date: string; coun
 
   return (
     <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-white/5 pb-3">
-      <h2 id={headingId} className="text-lg font-semibold text-white">
+      <h2 id={headingId} className="text-xl font-semibold text-white sm:text-2xl">
         {relative ?? formatLongDate(date)}
-        {relative && <span className="ml-2 text-sm font-normal text-zinc-500">{formatLongDate(date)}</span>}
+        {relative && <span className="ml-2 text-base font-normal text-zinc-500">{formatLongDate(date)}</span>}
       </h2>
-      <span className="shrink-0 text-sm text-zinc-500">
+      <span className="shrink-0 text-base text-zinc-500">
         {count} {count === 1 ? "story" : "stories"}
       </span>
     </div>

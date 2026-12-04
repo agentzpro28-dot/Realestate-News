@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <header className="sticky top-0 z-30 border-b border-white/5 bg-background/85 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <Link href="/tamilnadu" className="flex items-center gap-2.5" aria-label="Real Estate News home">
               <span className="grid size-9 place-items-center rounded-lg bg-violet-600 text-white shadow-lg shadow-violet-600/20">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5" aria-hidden="true">
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
 
         <footer className="border-t border-white/5 py-6 text-center text-xs text-zinc-600">
           Stories link to their original publishers. Updated every morning (IST).

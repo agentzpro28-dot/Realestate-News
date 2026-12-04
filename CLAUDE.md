@@ -51,7 +51,7 @@ The site shows three tabs, `/tamilnadu`, `/india` and `/world`, with the newest 
 
 ## Reference card design (match exactly)
 
-**Layout: vertical only.** The feed is a single centered column (`max-w-2xl`, 672px), with ONE card per
+**Layout: vertical only.** The feed is a single centered column (`max-w-4xl`, 896px), with ONE card per
 row stacked top to bottom. That holds on every screen size. Never use a horizontal or multi-column grid.
 
 The card is dark, with a rounded border:

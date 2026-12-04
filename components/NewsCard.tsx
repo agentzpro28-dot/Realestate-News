@@ -45,32 +45,32 @@ export function NewsCard({ item, position, selected, onToggleSelect, isNew, eage
           src={item.image_url}
           alt={item.title}
           fill
-          sizes="(min-width: 720px) 672px, 100vw"
+          sizes="(min-width: 944px) 896px, 100vw"
           loading={eager ? "eager" : "lazy"}
           className="object-cover"
         />
-        <span className="absolute top-3 left-3 rounded-lg bg-violet-600 px-2.5 py-1 text-xs font-bold text-white shadow-md">
+        <span className="absolute top-4 left-4 rounded-lg bg-violet-600 px-3 py-1 text-sm font-bold text-white shadow-md">
           #{position}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="mb-2.5 flex items-center justify-between gap-3">
-          <span className="rounded bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold tracking-[0.14em] text-violet-400 uppercase">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="rounded bg-violet-500/10 px-2.5 py-1 text-xs font-semibold tracking-[0.14em] text-violet-400 uppercase sm:text-[13px]">
             {item.category ?? "Trending"}
           </span>
-          <time dateTime={item.news_date} className="text-xs text-zinc-400 tabular-nums">
+          <time dateTime={item.news_date} className="text-sm text-zinc-400 tabular-nums sm:text-[15px]">
             {item.news_date}
           </time>
         </div>
 
-        <h3 className="text-lg leading-snug font-semibold text-white sm:text-xl">{item.title}</h3>
+        <h3 className="text-xl leading-snug font-semibold text-white sm:text-[28px] sm:leading-tight">{item.title}</h3>
 
         <p
           ref={summaryRef}
           id={summaryId}
           className={cn(
-            "mt-2 text-[15px] leading-relaxed whitespace-pre-line text-zinc-400",
+            "mt-3 text-base leading-relaxed whitespace-pre-line text-zinc-400 sm:text-lg",
             !expanded && "line-clamp-4",
           )}
         >
@@ -83,7 +83,7 @@ export function NewsCard({ item, position, selected, onToggleSelect, isNew, eage
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
             aria-controls={summaryId}
-            className="mt-2 self-start text-xs font-medium text-violet-400 hover:text-violet-300"
+            className="mt-2 self-start text-sm font-medium text-violet-400 hover:text-violet-300 sm:text-[15px]"
           >
             {expanded ? "See less ▲" : "See more ▼"}
           </button>
@@ -94,10 +94,10 @@ export function NewsCard({ item, position, selected, onToggleSelect, isNew, eage
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-400 hover:text-violet-300"
+            className="inline-flex items-center gap-1.5 text-base font-medium text-violet-400 hover:text-violet-300 sm:text-[17px]"
           >
             Read more
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4" aria-hidden="true">
               <path d="M14 4h6v6" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M20 4 10 14" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" strokeLinecap="round" strokeLinejoin="round" />
@@ -109,7 +109,7 @@ export function NewsCard({ item, position, selected, onToggleSelect, isNew, eage
             aria-pressed={selected}
             onClick={() => onToggleSelect(item.id)}
             className={cn(
-              "rounded-full border px-4 py-1.5 text-sm transition-colors",
+              "rounded-full border px-5 py-2 text-base transition-colors",
               selected
                 ? "border-violet-500 bg-violet-600 text-white"
                 : "border-white/15 text-zinc-300 hover:border-white/30 hover:text-white",
